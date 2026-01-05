@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking NadyArt</title>
+    <style>
+        /* CSS DEFAULT */
+        body { font-family: 'Poppins', sans-serif; background-color: #fce7f3; display: flex; justify-content: center; min-height: 100vh; margin: 0; padding: 20px 0; }
+        .container { background-color: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(219, 39, 119, 0.15); width: 90%; max-width: 420px; border: 1px solid #fbcfe8; }
+        h1 { color: #be185d; font-size: 24px; text-align: center; margin-bottom: 5px; }
+        h3 { color: #9d174d; font-weight: normal; font-size: 14px; text-align: center; margin-top: 0; margin-bottom: 20px; }
+        
+        /* Gallery */
+        .gallery-title { text-align: center; color: #db2777; font-size: 14px; font-weight: bold; margin-bottom: 10px; margin-top: 20px; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 30px; }
+        .gallery-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 2px solid #fbcfe8; cursor: pointer; transition: transform 0.2s; }
+        .gallery-grid img:hover { transform: scale(1.05); }
+
+        /* Forms */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #444; font-size: 14px; font-weight: 600; }
+        input, select, textarea { width: 100%; padding: 12px; border: 2px solid #f3e8ff; border-radius: 10px; box-sizing: border-box; background-color: white; font-family: 'Poppins', sans-serif;}
+        textarea { resize: vertical; height: 80px; }
+
+        /* Time Slots */
+        .time-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 5px; }
+        .time-btn { padding: 8px; font-size: 12px; border: 1px solid #db2777; background-color: white; color: #db2777; border-radius: 8px; cursor: pointer; text-align: center;}
+        .time-btn.selected { background-color: #db2777; color: white; border-color: #db2777; font-weight: bold; }
+        .time-btn.disabled { background-color: #e5e7eb !important; color: #9ca3af !important; border-color: #e5e7eb !important; cursor: not-allowed !important; text-decoration: line-through; }
+
+        .payment-box { background-color: #fdf2f8; border: 2px dashed #db2777; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+        .warning-note { color: #be185d; font-size: 11px; font-style: italic; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(190, 24, 93, 0.2); }
+        .small-note { color: #888; font-size: 11px; font-style: italic; margin-top: 5px; display: block; }
+        
+        /* Khusus Press on Nails */
+        #press-on-section { 
+            display: none; 
+            background-color: #fff0f5; 
+            padding: 15px; 
+            border-radius: 10px; 
+            border: 1px solid #fbcfe8;
+            margin-bottom: 15px;
+        }
+
+        /* Note Waktu Pengerjaan (BARU) */
+        .processing-note {
+            background-color: #fffbeb; /* Kuning muda lembut */
+            color: #b45309; /* Warna teks kecoklatan */
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-bottom: 15px;
+            border: 1px dashed #fcd34d;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        button[type="submit"] { background-color: #db2777; color: white; padding: 15px; border: none; border-radius: 10px; width: 100%; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        button:disabled { background-color: #ccc; cursor: not-allowed; }
+        .loading-data { color: #888; font-size: 12px; text-align: center; display: block;}
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <h1>NadyArt</h1>
+        <h3>Booking System</h3>
+        
+        <div class="gallery-title">✨ Portofolio NadyArt ✨</div>
+        <div class="gallery-grid">
+            <img src="foto/1.jpeg" onclick="alert('NadyArt 💅')">
+            <img src="foto/2.jpeg" onclick="alert('NadyArt 💅')">
+            <img src="foto/3.jpeg" onclick="alert('NadyArt 💅')">
+<img src="foto/4.jpeg" onclick="alert('NadyArt 💅')">
+<img src="foto/5.jpeg" onclick="alert('NadyArt 💅')">
+<img src="foto/6.jpeg" onclick="alert('NadyArt 💅')">
+<img src="foto/7.jpeg" onclick="alert('NadyArt 💅')">
+<img src="foto/8.jpeg" onclick="alert('NadyArt 💅')">
+<img src="foto/9.jpeg" onclick="alert('NadyArt 💅')">
+<img src="foto/10.jpeg" onclick="alert('NadyArt 💅')">
+<img src="foto/11.jpeg" onclick="alert('NadyArt 💅')">
+        </div>
+
+        <div class="payment-box">
+            <small style="color: #be185d; font-weight: bold;">💳 Info DP (Rp 50.000)</small><br>
+            <span style="font-size: 13px;">BCA: 6395434911 (Nadya Angeline)</span>
+            <div class="warning-note">*Note: DP tidak bisa dikembalikan jika booking dibatalkan di hari-H.</div>
+        </div>
+
+        <p class="loading-data" id="statusData">⏳ Sedang memuat jadwal...</p>
+
+        <form name="nadyart-booking-form">
+            <div class="form-group">
+                <label>Nama Customer</label>
+                <input type="text" name="nama" required placeholder="Nama Kakak">
+            </div>
+            <div class="form-group">
+                <label>No. HP / WhatsApp</label>
+                <input type="number" name="hp" required placeholder="08xxxxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required placeholder="contoh@gmail.com">
+                <small class="small-note">*Cek folder Spam jika email tidak masuk.</small>
+            </div>
+            
+            <div class="form-group">
+                <label>Pilih Jenis Treatment</label>
+                <select name="jenis" id="jenis-treatment" required>
+                    <option value="" disabled selected>-- Pilih Salah Satu --</option>
+                    <option value="Nail Art Tangan">💅 Nail Art Tangan</option>
+                    <option value="Nail Art Kaki">🦶 Nail Art Kaki</option>
+                    <option value="Paket Tangan & Kaki">✨ Paket Tangan & Kaki</option>
+                    <option value="Press on Nails">📦 Press on Nails (Custom)</option>
+                </select>
+            </div>
+
+            <div id="press-on-section">
+                <div class="processing-note">
+                    ⚠️ Catatan: Waktu pengerjaan 1-3 hari setelah pemesanan.
+                </div>
+
+                <div class="form-group">
+                    <label>📝 Keinginan/Request Design</label>
+                    <textarea id="catatan" name="catatan" placeholder="Ceritakan mau kuku seperti apa... (Panjang, Bentuk, Warna)"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>🖼️ Upload Foto Referensi (Contoh Kuku)</label>
+                    <input type="file" id="referensi" name="referensi" accept="image/*">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label id="label-tanggal">Pilih Tanggal</label>
+                <input type="date" id="tanggal-input" required>
+            </div>
+
+            <div class="form-group" id="jam-container" style="display:none;">
+                <label>Pilih Jam (10:00 - 18:00)</label>
+                <div class="time-slots" id="slot-area"></div>
+                <small id="info-kuota" style="color:#db2777; font-size:11px; display:block; margin-top:5px;"></small>
+            </div>
+
+            <input type="hidden" name="tanggal" id="final-tanggal">
+
+            <div class="form-group">
+                <label>Upload Bukti Transfer DP</label>
+                <input type="file" id="bukti" name="bukti" accept="image/*" required>
+            </div>
+
+            <button type="submit" id="btnSubmit" disabled>Kirim Booking</button>
+            <p id="loading" style="display:none; color:#db2777; text-align:center; margin-top:10px;">Sedang memproses...</p>
+        </form>
+    </div>
+
+    <script>
+        // ============================================================
+        // 👇 PASTE LINK GOOGLE SCRIPT DISINI 👇
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzdQ-EVx6cUVZy4xmxfwQuc9FhnfTedfS-kmHj1pS5Vj8kkoM_CPZhMBh3i6h3AqWQWig/exec'; 
+        // ============================================================
+
+        const form = document.forms['nadyart-booking-form'];
+        const jenisSelect = document.getElementById('jenis-treatment');
+        const pressOnSection = document.getElementById('press-on-section');
+        const inputDate = document.getElementById('tanggal-input');
+        const slotArea = document.getElementById('slot-area');
+        const jamContainer = document.getElementById('jam-container');
+        const finalInput = document.getElementById('final-tanggal');
+        const infoKuota = document.getElementById('info-kuota');
+        const btnSubmit = document.getElementById('btnSubmit');
+        const labelTanggal = document.getElementById('label-tanggal');
+        const statusData = document.getElementById('statusData');
+        const loadingText = document.getElementById('loading');
+        
+        let bookedSlots = [];
+
+        fetch(scriptURL)
+            .then(response => response.json())
+            .then(data => {
+                bookedSlots = data.map(dateString => new Date(dateString));
+                statusData.innerText = "✅ Data Siap.";
+                statusData.style.color = "green";
+            })
+            .catch(error => { console.error(error); });
+
+        // --- 1. LOGIKA GANTI JENIS TREATMENT ---
+        jenisSelect.addEventListener('change', function() {
+            inputDate.value = ""; 
+            slotArea.innerHTML = "";
+            jamContainer.style.display = "none";
+            btnSubmit.disabled = true;
+
+            if (this.value === 'Press on Nails') {
+                pressOnSection.style.display = "block";
+                labelTanggal.innerText = "📅 Rencana Tanggal Ambil/Kirim";
+            } else {
+                pressOnSection.style.display = "none";
+                labelTanggal.innerText = "📅 Pilih Tanggal Treatment";
+            }
+        });
+
+        // --- 2. LOGIKA PILIH TANGGAL ---
+        inputDate.addEventListener('change', function() {
+            const selectedDate = new Date(this.value);
+            const isPressOn = jenisSelect.value === 'Press on Nails';
+            
+            // LOGIKA PRESS ON NAILS (Tanpa Kuota, Tanpa Jam)
+            if (isPressOn) {
+                const year = selectedDate.getFullYear();
+                const month = (selectedDate.getMonth()+1).toString().padStart(2,'0');
+                const day = selectedDate.getDate().toString().padStart(2,'0');
+                finalInput.value = `${year}-${month}-${day}T12:00`; 
+                btnSubmit.disabled = false;
+                return;
+            }
+
+            // LOGIKA NAIL ART BIASA
+            slotArea.innerHTML = '';
+            finalInput.value = '';
+            infoKuota.innerText = '';
+            jamContainer.style.display = 'block';
+            selectedDate.setHours(0,0,0,0);
+
+            if (selectedDate.getDay() === 0) {
+                infoKuota.innerText = "❌ Maaf kak, Hari Minggu kami LIBUR.";
+                infoKuota.style.color = "red";
+                return; 
+            }
+
+            let alreadyBooked = 0;
+            bookedSlots.forEach(slot => { if (slot.toDateString() === selectedDate.toDateString()) alreadyBooked++; });
+
+            let maxCapacity = 3;
+            const today = new Date(); today.setHours(0,0,0,0);
+            if (selectedDate.getTime() === today.getTime()) {
+                const h = new Date().getHours();
+                if (h >= 13) maxCapacity = 2;
+                if (h >= 16) maxCapacity = 1;
+                if (h >= 18) maxCapacity = 0;
+            }
+
+            const remaining = maxCapacity - alreadyBooked;
+            if (remaining <= 0) {
+                infoKuota.innerText = "❌ HARI INI PENUH.";
+                return;
+            }
+            infoKuota.innerText = `Sisa Slot: ${remaining} orang lagi.`;
+
+            for (let h = 10; h <= 18; h++) createTimeButton(h, 0, selectedDate);
+        });
+
+        function createTimeButton(hour, minute, dateBase) {
+            const btn = document.createElement('div');
+            btn.className = 'time-btn';
+            btn.innerText = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+            
+            const slotTime = new Date(dateBase);
+            slotTime.setHours(hour, minute, 0, 0);
+
+            let isAvailable = true;
+            if (slotTime < new Date()) isAvailable = false; 
+
+            const minGap = 3 * 60 * 60 * 1000; 
+            for (let booked of bookedSlots) {
+                if (booked.toDateString() === slotTime.toDateString()) {
+                    if (Math.abs(slotTime.getTime() - booked.getTime()) < minGap) { isAvailable = false; break; }
+                }
+            }
+
+            if (!isAvailable) {
+                btn.classList.add('disabled');
+            } else {
+                btn.onclick = function() {
+                    document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    const Y = slotTime.getFullYear(), M = (slotTime.getMonth()+1).toString().padStart(2,'0'), D = slotTime.getDate().toString().padStart(2,'0');
+                    const HH = hour.toString().padStart(2,'0'), MM = minute.toString().padStart(2,'0');
+                    finalInput.value = `${Y}-${M}-${D}T${HH}:${MM}`;
+                    btnSubmit.disabled = false;
+                };
+            }
+            slotArea.appendChild(btn);
+        }
+
+        // --- 3. SUBMIT FORM ---
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            if (!finalInput.value) { alert("Tanggal/Jam belum lengkap!"); return; }
+            const fileInput = document.getElementById('bukti');
+            if (fileInput.files.length === 0) { alert("Bukti transfer wajib!"); return; }
+            
+            loadingText.style.display = 'block';
+            btnSubmit.disabled = true;
+            btnSubmit.innerText = "Mengirim...";
+
+            const formData = new FormData(form);
+            const reader1 = new FileReader();
+            reader1.readAsDataURL(fileInput.files[0]);
+            
+            reader1.onload = function() {
+                formData.append('fileData', reader1.result.split(',')[1]);
+                formData.append('fileMime', fileInput.files[0].type);
+                formData.append('fileName', fileInput.files[0].name);
+
+                const refInput = document.getElementById('referensi');
+                if (refInput.files.length > 0) {
+                    const reader2 = new FileReader();
+                    reader2.readAsDataURL(refInput.files[0]);
+                    reader2.onload = function() {
+                        formData.append('refData', reader2.result.split(',')[1]);
+                        formData.append('refMime', refInput.files[0].type);
+                        formData.append('refName', refInput.files[0].name);
+                        kirimData(formData); 
+                    };
+                } else {
+                    kirimData(formData);
+                }
+            };
+        });
+
+        function kirimData(formData) {
+            formData.append('email', document.querySelector('input[name="email"]').value);
+            formData.append('catatan', document.getElementById('catatan').value);
+
+            fetch(scriptURL, { method: 'POST', body: formData})
+                .then(response => response.json())
+                .then(response => {
+                    loadingText.style.display = 'none';
+                    if (response.result === 'error') {
+                        alert("❌ Gagal: " + response.message);
+                        btnSubmit.disabled = false;
+                        btnSubmit.innerText = "Kirim Booking";
+                    } else {
+                        alert("✅ Berhasil! Pesanan tersimpan.");
+                        window.location.reload(); 
+                    }
+                })
+                .catch(() => {
+                    alert("Gagal koneksi server.");
+                    btnSubmit.disabled = false;
+                    loadingText.style.display = 'none';
+                });
+        }
+    </script>
+</body>
+</html>
