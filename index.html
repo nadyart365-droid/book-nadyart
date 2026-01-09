@@ -11,50 +11,38 @@
         h1 { color: #be185d; font-size: 24px; text-align: center; margin-bottom: 5px; }
         h3 { color: #9d174d; font-weight: normal; font-size: 14px; text-align: center; margin-top: 0; margin-bottom: 20px; }
         
-        /* Gallery */
         .gallery-title { text-align: center; color: #db2777; font-size: 14px; font-weight: bold; margin-bottom: 10px; margin-top: 20px; }
         .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 30px; }
         .gallery-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 2px solid #fbcfe8; cursor: pointer; transition: transform 0.2s; }
         .gallery-grid img:hover { transform: scale(1.05); }
 
-        /* Forms */
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 5px; color: #444; font-size: 14px; font-weight: 600; }
         input, select, textarea { width: 100%; padding: 12px; border: 2px solid #f3e8ff; border-radius: 10px; box-sizing: border-box; background-color: white; font-family: 'Poppins', sans-serif;}
         textarea { resize: vertical; height: 80px; }
 
-        /* Time Slots */
+        /* Time Slots - Grid */
         .time-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 5px; }
         .time-btn { padding: 8px; font-size: 12px; border: 1px solid #db2777; background-color: white; color: #db2777; border-radius: 8px; cursor: pointer; text-align: center;}
+        .time-btn:hover { background-color: #fce7f3; }
         .time-btn.selected { background-color: #db2777; color: white; border-color: #db2777; font-weight: bold; }
-        .time-btn.disabled { background-color: #e5e7eb !important; color: #9ca3af !important; border-color: #e5e7eb !important; cursor: not-allowed !important; text-decoration: line-through; }
+        
+        /* STYLE UNTUK JAM YANG MATI/TERCORET */
+        .time-btn.disabled { 
+            background-color: #f3f4f6 !important; 
+            color: #9ca3af !important; 
+            border-color: #e5e7eb !important; 
+            cursor: not-allowed !important; 
+            text-decoration: line-through; 
+            opacity: 0.7;
+        }
 
         .payment-box { background-color: #fdf2f8; border: 2px dashed #db2777; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
         .warning-note { color: #be185d; font-size: 11px; font-style: italic; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(190, 24, 93, 0.2); }
         .small-note { color: #888; font-size: 11px; font-style: italic; margin-top: 5px; display: block; }
         
-        /* Khusus Press on Nails */
-        #press-on-section { 
-            display: none; 
-            background-color: #fff0f5; 
-            padding: 15px; 
-            border-radius: 10px; 
-            border: 1px solid #fbcfe8;
-            margin-bottom: 15px;
-        }
-
-        /* Note Waktu Pengerjaan (BARU) */
-        .processing-note {
-            background-color: #fffbeb; /* Kuning muda lembut */
-            color: #b45309; /* Warna teks kecoklatan */
-            padding: 10px;
-            border-radius: 8px;
-            font-size: 12px;
-            margin-bottom: 15px;
-            border: 1px dashed #fcd34d;
-            font-weight: bold;
-            text-align: center;
-        }
+        #press-on-section { display: none; background-color: #fff0f5; padding: 15px; border-radius: 10px; border: 1px solid #fbcfe8; margin-bottom: 15px; }
+        .processing-note { background-color: #fffbeb; color: #b45309; padding: 10px; border-radius: 8px; font-size: 12px; margin-bottom: 15px; border: 1px dashed #fcd34d; font-weight: bold; text-align: center; }
 
         button[type="submit"] { background-color: #db2777; color: white; padding: 15px; border: none; border-radius: 10px; width: 100%; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 20px; }
         button:disabled { background-color: #ccc; cursor: not-allowed; }
@@ -118,16 +106,13 @@
             </div>
 
             <div id="press-on-section">
-                <div class="processing-note">
-                    ⚠️ Catatan: Waktu pengerjaan 1-3 hari setelah pemesanan.
-                </div>
-
+                <div class="processing-note">⚠️ Catatan: Waktu pengerjaan 1-3 hari setelah pemesanan.</div>
                 <div class="form-group">
                     <label>📝 Keinginan/Request Design</label>
-                    <textarea id="catatan" name="catatan" placeholder="Ceritakan mau kuku seperti apa... (Panjang, Bentuk, Warna)"></textarea>
+                    <textarea id="catatan" name="catatan" placeholder="Deskripsikan desain kuku..."></textarea>
                 </div>
                 <div class="form-group">
-                    <label>🖼️ Upload Foto Referensi (Contoh Kuku)</label>
+                    <label>🖼️ Upload Foto Referensi</label>
                     <input type="file" id="referensi" name="referensi" accept="image/*">
                 </div>
             </div>
@@ -140,10 +125,9 @@
             <div class="form-group" id="jam-container" style="display:none;">
                 <label>Pilih Jam (10:00 - 18:00)</label>
                 <div class="time-slots" id="slot-area"></div>
+                <input type="hidden" name="tanggal" id="final-tanggal">
                 <small id="info-kuota" style="color:#db2777; font-size:11px; display:block; margin-top:5px;"></small>
             </div>
-
-            <input type="hidden" name="tanggal" id="final-tanggal">
 
             <div class="form-group">
                 <label>Upload Bukti Transfer DP</label>
@@ -182,16 +166,13 @@
                 bookedSlots = data.map(dateString => new Date(dateString));
                 statusData.innerText = "✅ Data Siap.";
                 statusData.style.color = "green";
+                console.log("Booked Data:", bookedSlots); // Cek console untuk debugging
             })
             .catch(error => { console.error(error); });
 
-        // --- 1. LOGIKA GANTI JENIS TREATMENT ---
+        // Logic Ganti Menu
         jenisSelect.addEventListener('change', function() {
-            inputDate.value = ""; 
-            slotArea.innerHTML = "";
-            jamContainer.style.display = "none";
-            btnSubmit.disabled = true;
-
+            inputDate.value = ""; slotArea.innerHTML = ""; jamContainer.style.display = "none"; btnSubmit.disabled = true;
             if (this.value === 'Press on Nails') {
                 pressOnSection.style.display = "block";
                 labelTanggal.innerText = "📅 Rencana Tanggal Ambil/Kirim";
@@ -201,26 +182,19 @@
             }
         });
 
-        // --- 2. LOGIKA PILIH TANGGAL ---
+        // Logic Pilih Tanggal
         inputDate.addEventListener('change', function() {
             const selectedDate = new Date(this.value);
             const isPressOn = jenisSelect.value === 'Press on Nails';
             
-            // LOGIKA PRESS ON NAILS (Tanpa Kuota, Tanpa Jam)
             if (isPressOn) {
-                const year = selectedDate.getFullYear();
-                const month = (selectedDate.getMonth()+1).toString().padStart(2,'0');
-                const day = selectedDate.getDate().toString().padStart(2,'0');
-                finalInput.value = `${year}-${month}-${day}T12:00`; 
+                const Y=selectedDate.getFullYear(), M=(selectedDate.getMonth()+1).toString().padStart(2,'0'), D=selectedDate.getDate().toString().padStart(2,'0');
+                finalInput.value = `${Y}-${M}-${D}T12:00`; 
                 btnSubmit.disabled = false;
                 return;
             }
 
-            // LOGIKA NAIL ART BIASA
-            slotArea.innerHTML = '';
-            finalInput.value = '';
-            infoKuota.innerText = '';
-            jamContainer.style.display = 'block';
+            slotArea.innerHTML = ''; finalInput.value = ''; infoKuota.innerText = ''; jamContainer.style.display = 'block';
             selectedDate.setHours(0,0,0,0);
 
             if (selectedDate.getDay() === 0) {
@@ -229,6 +203,7 @@
                 return; 
             }
 
+            // HITUNG KUOTA DINAMIS (Total 3, Kurangi yang sudah ada)
             let alreadyBooked = 0;
             bookedSlots.forEach(slot => { if (slot.toDateString() === selectedDate.toDateString()) alreadyBooked++; });
 
@@ -248,35 +223,55 @@
             }
             infoKuota.innerText = `Sisa Slot: ${remaining} orang lagi.`;
 
+            // Buat Tombol Jam
             for (let h = 10; h <= 18; h++) createTimeButton(h, 0, selectedDate);
         });
 
+        // --- LOGIKA UTAMA PENCORETAN JAM ---
         function createTimeButton(hour, minute, dateBase) {
             const btn = document.createElement('div');
             btn.className = 'time-btn';
-            btn.innerText = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+            const HH = hour.toString().padStart(2, '0');
+            const MM = minute.toString().padStart(2, '0');
+            btn.innerText = `${HH}:${MM}`;
             
+            // Waktu Tombol Ini
             const slotTime = new Date(dateBase);
             slotTime.setHours(hour, minute, 0, 0);
 
             let isAvailable = true;
-            if (slotTime < new Date()) isAvailable = false; 
+            let reason = "";
 
-            const minGap = 3 * 60 * 60 * 1000; 
+            // 1. Cek Masa Lalu
+            if (slotTime < new Date()) { isAvailable = false; reason = "Lewat"; }
+
+            // 2. CEK BENTROK (JARAK 3 JAM)
+            // Loop semua booking di tanggal tersebut
+            const minGap = 3 * 60 * 60 * 1000; // 3 Jam dalam milidetik
+            
             for (let booked of bookedSlots) {
+                // Pastikan cek di tanggal yang sama
                 if (booked.toDateString() === slotTime.toDateString()) {
-                    if (Math.abs(slotTime.getTime() - booked.getTime()) < minGap) { isAvailable = false; break; }
+                    // Hitung selisih waktu mutlak
+                    let diff = Math.abs(slotTime.getTime() - booked.getTime());
+                    
+                    // Jika selisih < 3 jam, maka tombol ini MATI
+                    if (diff < minGap) {
+                        isAvailable = false;
+                        reason = "Bentrok";
+                        break; 
+                    }
                 }
             }
 
             if (!isAvailable) {
                 btn.classList.add('disabled');
+                btn.title = "Tidak tersedia (" + reason + ")";
             } else {
                 btn.onclick = function() {
                     document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
                     this.classList.add('selected');
-                    const Y = slotTime.getFullYear(), M = (slotTime.getMonth()+1).toString().padStart(2,'0'), D = slotTime.getDate().toString().padStart(2,'0');
-                    const HH = hour.toString().padStart(2,'0'), MM = minute.toString().padStart(2,'0');
+                    const Y=slotTime.getFullYear(), M=(slotTime.getMonth()+1).toString().padStart(2,'0'), D=slotTime.getDate().toString().padStart(2,'0');
                     finalInput.value = `${Y}-${M}-${D}T${HH}:${MM}`;
                     btnSubmit.disabled = false;
                 };
@@ -284,21 +279,17 @@
             slotArea.appendChild(btn);
         }
 
-        // --- 3. SUBMIT FORM ---
         form.addEventListener('submit', e => {
             e.preventDefault();
-            if (!finalInput.value) { alert("Tanggal/Jam belum lengkap!"); return; }
+            if (!finalInput.value) { alert("Data belum lengkap!"); return; }
             const fileInput = document.getElementById('bukti');
             if (fileInput.files.length === 0) { alert("Bukti transfer wajib!"); return; }
             
-            loadingText.style.display = 'block';
-            btnSubmit.disabled = true;
-            btnSubmit.innerText = "Mengirim...";
+            loadingText.style.display = 'block'; btnSubmit.disabled = true; btnSubmit.innerText = "Mengirim...";
 
             const formData = new FormData(form);
             const reader1 = new FileReader();
             reader1.readAsDataURL(fileInput.files[0]);
-            
             reader1.onload = function() {
                 formData.append('fileData', reader1.result.split(',')[1]);
                 formData.append('fileMime', fileInput.files[0].type);
@@ -312,36 +303,23 @@
                         formData.append('refData', reader2.result.split(',')[1]);
                         formData.append('refMime', refInput.files[0].type);
                         formData.append('refName', refInput.files[0].name);
-                        kirimData(formData); 
+                        kirimData(formData);
                     };
-                } else {
-                    kirimData(formData);
-                }
+                } else { kirimData(formData); }
             };
         });
 
         function kirimData(formData) {
             formData.append('email', document.querySelector('input[name="email"]').value);
             formData.append('catatan', document.getElementById('catatan').value);
-
             fetch(scriptURL, { method: 'POST', body: formData})
                 .then(response => response.json())
                 .then(response => {
                     loadingText.style.display = 'none';
-                    if (response.result === 'error') {
-                        alert("❌ Gagal: " + response.message);
-                        btnSubmit.disabled = false;
-                        btnSubmit.innerText = "Kirim Booking";
-                    } else {
-                        alert("✅ Berhasil! Pesanan tersimpan.");
-                        window.location.reload(); 
-                    }
+                    if (response.result === 'error') { alert("❌ Gagal: " + response.message); btnSubmit.disabled = false; }
+                    else { alert("✅ Berhasil! Pesanan tersimpan."); window.location.reload(); }
                 })
-                .catch(() => {
-                    alert("Gagal koneksi server.");
-                    btnSubmit.disabled = false;
-                    loadingText.style.display = 'none';
-                });
+                .catch(() => { alert("Gagal koneksi server."); btnSubmit.disabled = false; loadingText.style.display = 'none'; });
         }
     </script>
 </body>
